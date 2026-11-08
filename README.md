@@ -99,6 +99,8 @@ because the command sends and writes nothing.
 
 ## Links
 
+- [Hide Development Commands on xenforo.com](https://xenforo.com/community/resources/hide-development-commands.10999/)
+- [Discussion and support](https://xenforo.com/community/threads/hide-development-commands.241260/)
 - [Source on GitHub](https://github.com/hampel/hide-dev-commands-xenforo)
 
 ## Licence
