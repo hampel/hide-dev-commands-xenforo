@@ -284,12 +284,19 @@ class CommandHider
 			}
 			$seen[$id] = true;
 
+			// Application::add() refuses a command with no name, so this skips nothing registered
+			$name = $command->getName();
+			if ($name === null)
+			{
+				continue;
+			}
+
 			$class = get_class($command);
 			foreach (self::FAMILIES AS $prefix => $family)
 			{
 				if (strpos($class, $prefix) === 0)
 				{
-					$families[$prefix][$command->getName()] = $command;
+					$families[$prefix][$name] = $command;
 					continue 2;
 				}
 			}
@@ -297,7 +304,7 @@ class CommandHider
 			$guard = self::guardOf($command);
 			if ($guard !== null)
 			{
-				$families[$guard][$command->getName()] = $command;
+				$families[$guard][$name] = $command;
 			}
 		}
 
