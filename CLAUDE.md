@@ -111,6 +111,22 @@ nothing requires it.
 **`SecretsDeclarationTest` fails the day an option is added**, which is the moment to decide
 whether it is a secret and declare it. `xenforo-addon-secrets` has the procedure.
 
+### Three checks are readable over the Admin API, from a console the check builds itself
+
+**The checks live in `Check\HealthCheck`, and the command is one of two callers.** Each public
+method returns `[outcome, label, detail]` rows. `Listener::adminApiValidate()` answers
+`hampel_admin_api_validate`, so the Admin API add-on's validate endpoint runs the ones marked `api`
+and returns their outcomes. Added in the 1.0.0b2 cycle; `AdminApiValidateTest` holds the
+declaration, the class and the command together.
+
+**A web request has no captured console and never fires `app_cli_start_end`**, so with no console
+passed in, `HealthCheck` builds one the way `XF\Cli\Runner` does and runs `apply()` on it. Over
+HTTP, families, blocked and the hide list therefore prove what `cmd.php` would do under this
+forum's `config.php`; they cannot prove the `cmd.php` run itself. The capture and the listener exist
+only in that run, and `xf-dev:info` runs a command, so those three are declared without `api` and
+come back skipped. The command always passes the captured console, and skips a check rather than
+let it build one, because it reports on the run in progress.
+
 ### `--unattended` changes nothing
 
 `validate` sends nothing and writes nothing; the one command it runs is `xf-dev:info`, which only

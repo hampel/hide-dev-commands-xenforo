@@ -97,6 +97,12 @@ you.
 means a check failed. `--unattended` is accepted for a monitor's command line and changes nothing,
 because the command sends and writes nothing.
 
+**Three of the checks can also be read without a shell**, through the Admin API add-on's validate
+endpoint, where it is installed: whether each family is hidden by its mode, whether the hidden
+commands refuse to run, and whether every `config.php` entry matches a command. A web request has
+no `cmd.php` run to inspect, so those checks build the command list the way `cmd.php` does. The
+other three only mean something inside a `cmd.php` run, and are listed there as skipped.
+
 ## Links
 
 - [Hide Development Commands on xenforo.com](https://xenforo.com/community/resources/hide-development-commands.10999/)

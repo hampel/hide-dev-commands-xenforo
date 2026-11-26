@@ -10,11 +10,12 @@ the mechanism; this file is the checklist.
 |---|---|
 | `app_cli_start_end` → `Listener::appCliStartEnd()` | hides and blocks the families whose mode is off, and hides the commands `config.php` lists, once every command is registered and none has run |
 | `hampel_admin_api_redaction` → `Listener::adminApiRedaction()` | claims the `hideDevCommands` key with no secrets in it, so the Admin API shows rather than withholds it |
+| `hampel_admin_api_validate` → `Listener::adminApiValidate()` | declares `Check\HealthCheck`'s six checks to the Admin API, three of them safe to run over HTTP |
 | `$config['hideDevCommands']['hide']` | names and `*` patterns of commands to hide, never block |
 | `RequiresDevModeTrait`, `RequiresDesignerModeTrait` | core's guard traits: another add-on's command that uses one is hidden with its mode |
 | `Command::setApplication()`, overridden by `Cli\CapturesConsole` | Symfony's own call when a command is registered: the only point at which the console application can be reached |
 | `hide-dev-commands:config` | prints the modes and what each family's state is as a result |
-| `hide-dev-commands:validate` | proves the capture, the listener, the families, the block and the hide list |
+| `hide-dev-commands:validate` | proves the capture, the listener, the families, the block and the hide list, through `Check\HealthCheck` |
 
 No class extensions, template modifications, options, phrases or database tables.
 
@@ -39,7 +40,7 @@ No class extensions, template modifications, options, phrases or database tables
 From the add-on root, on a development install:
 
 ```bash
-vendor/bin/phpunit                                        # 28 tests on 2.3.13
+vendor/bin/phpunit                                        # 60 tests on 2.3.13
 vendor/bin/phpstan analyse                                # level max, no baseline
 php ../../../../cmd.php hide-dev-commands:validate --strict; echo $?   # expect 0
 ```
@@ -50,7 +51,9 @@ php ../../../../cmd.php hide-dev-commands:validate --strict; echo $?   # expect 
   - that `list` and `list xf-dev` show none of them;
   - that an exact name and an abbreviation both refuse;
   - the `validate` exit codes;
-  - the secrets declaration.
+  - the secrets declaration;
+  - the Admin API validate declaration against `Check\HealthCheck` and the command, and the three
+    API-safe checks run with no console, as a web request runs them.
 - **`validate` on a development install proves the capture and the listener**, and that each
   family is still found. With both modes on, it skips the block rows: there is nothing blocked to
   check.
@@ -96,6 +99,9 @@ Then:
   check it exits 2;
 - **where another add-on's command uses a guard trait**, check it is hidden with its mode and
   refuses by name;
+- **where the Admin API add-on is installed**, call `GET admin-api/validate/` with
+  `addon_id=Hampel/HideDevCommands`, and check families, blocked and the hide list come back `ok`
+  with the modes off, the other three `skipped`, and nothing logged;
 - **disable the add-on** with both modes off, and check the full list comes back and
   `hide-dev-commands:validate` refuses as a command of an inactive add-on.
 

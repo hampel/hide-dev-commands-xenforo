@@ -11,3 +11,5 @@
   pattern; they are hidden from the list but still run by name
 - `hide-dev-commands:config` shows which modes are on and what is hidden
 - `hide-dev-commands:validate` proves the hiding still works, for running after a XenForo upgrade
+- with the Admin API add-on, three of `validate`'s checks can be read over HTTP: the command
+  families, the block and the `config.php` hide list
