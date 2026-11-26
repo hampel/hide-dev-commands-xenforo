@@ -191,11 +191,11 @@ class CommandHider
 	}
 
 	/**
-	 * XenForo's version string, which \XF declares without a type.
+	 * XenForo's version string.
 	 */
 	public static function xenForoVersion(): string
 	{
-		return is_string(\XF::$version) ? \XF::$version : '';
+		return \XF::$version;
 	}
 
 	/**
