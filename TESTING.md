@@ -145,3 +145,10 @@ when listed, fixed before release. The add-on's PHP files linted clean on 7.4.
 **2026-11-08, `1.0.0a2` release zip**: upgraded from a1 on production forums with both modes off.
 Every check passed: `validate --strict` exited 0 with the new guard and hide-list rows, and a
 `config.php` hide list left its commands out of `list` while they still ran by name.
+
+**2026-11-27, `1.0.0b2` release zip**: upgraded from b1 on production forums with both modes off,
+four on XenForo 2.3.13 and one on 2.3.7 Patch 2, all on PHP 8.3.36. The Admin API's validate
+endpoint ran the three checks declared for it, from a console the check built itself: families,
+blocked and the hide list were `ok` on every forum, the other three were skipped, and the exit code
+was 0 with and without strict. No server error was logged in the 48 hours before the upgrade or
+since. This was read over HTTP, outcomes only; `validate` itself was not reported run.
