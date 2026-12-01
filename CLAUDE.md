@@ -174,6 +174,6 @@ without the fake that is a real row in the development forum's `xf_error_log`.
 
 ## Build and release
 
-`build.json` strips the dev-only files: Composer, the suite, the PHPUnit caches, `TESTING.md` and
-both Claude files, before `mv *.md _build/` promotes the README, CHANGELOG and LICENSE to the zip
-root. There are no runtime Composer dependencies. Follow `xenforo-addon-release`.
+`build.json` strips the dev-only files: Composer, the suite, the PHPStan and PHPUnit caches,
+`TESTING.md` and both Claude files, before `mv *.md _build/` promotes the README, CHANGELOG and
+LICENSE to the zip root. There are no runtime Composer dependencies. Follow `xenforo-addon-release`.
