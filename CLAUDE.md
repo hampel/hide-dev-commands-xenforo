@@ -160,7 +160,8 @@ vendor/bin/xenforo-phpstan generate --check   # read-only; never run generate it
 stub set into the forum's `internal_data/`, which every add-on on that forum reads, so check it and
 leave regenerating it to whoever is working on the forum itself. `\XF::config()`, which
 XenForo leaves untyped, is narrowed where it is read rather than cast. The package types
-`\XF::$version` as a string from 0.11, so `CommandHider::xenForoVersion()` returns it unchecked.
+`\XF::$version` as a string from 0.11 and `\XF::getSourceDirectory()` from 1.2, so
+`xenForoVersion()` and `familyDirectory()` use them unchecked.
 
 **`forumConsole()` in `tests/TestCase.php` registers every command the way `XF\Cli\Runner` does**,
 through an anonymous subclass that exposes `registerCommands()`, so the tests run against the 129

@@ -185,9 +185,7 @@ class CommandHider
 	 */
 	public static function familyDirectory(string $prefix): string
 	{
-		$source = \XF::getSourceDirectory();
-
-		return (is_string($source) ? $source : '') . '/' . str_replace('\\', '/', rtrim($prefix, '\\'));
+		return \XF::getSourceDirectory() . '/' . str_replace('\\', '/', rtrim($prefix, '\\'));
 	}
 
 	/**
